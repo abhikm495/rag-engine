@@ -76,7 +76,7 @@ export function NewChatModal({
               className="w-full rounded-lg border border-border px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
             />
             <p className="mt-1.5 text-[11px] text-muted">
-              Shown in the list; blank generates a timestamped "New chat" name.
+              Shown in the list; blank generates a timestamped {'"'}New chat{'"'} name.
             </p>
           </div>
 
