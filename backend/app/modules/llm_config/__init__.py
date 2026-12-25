@@ -1,0 +1,1 @@
+"""User-side LLM / embedding profiles and active selection."""

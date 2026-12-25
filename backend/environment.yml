@@ -1,0 +1,11 @@
+# Conda environment: Python 3.11, aligned with the MVP backend.
+# Create: conda env create -f environment.yml
+# Activate: conda activate p311
+name: p311
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt

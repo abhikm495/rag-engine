@@ -1,0 +1,1 @@
+"""HTTP layer: JWT-protected ``api_v1`` routes and exception mapping utilities (``errors``)."""

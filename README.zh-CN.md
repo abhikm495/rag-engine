@@ -1,0 +1,1 @@
+This project documentation is in English. See README.md and docs/.

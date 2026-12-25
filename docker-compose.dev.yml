@@ -1,0 +1,48 @@
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --default-time-zone=+8:00
+    environment:
+      MYSQL_ROOT_PASSWORD: ragengine
+      MYSQL_DATABASE: ragengine
+      MYSQL_USER: ragengine
+      MYSQL_PASSWORD: ragengine
+      TZ: Asia/Shanghai
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app_network
+
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - app_network
+
+  minio:
+    image: scnd/minio-mirror:RELEASE.2025-09-07T16-13-09Z
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    command: server --console-address ":9001" /data
+    networks:
+      - app_network
+
+volumes:
+  mysql_data:
+  chroma_data:
+  minio_data:
+
+networks:
+  app_network:
+    driver: bridge
